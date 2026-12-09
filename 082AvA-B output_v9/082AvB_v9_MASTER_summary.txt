@@ -1,0 +1,156 @@
+====================================================================================
+082AvB v9.0 MASTER SUMMARY: Unified 1000G EUR Strict LD, 32-Locus Bryois eQTL,
+                            Adaptive SuSiE, Exact Subset HyPrColoc & Tiered Causal
+Elapsed: 1123.1s | Traits: 12/12 | Bryois Genes: 29/32
+====================================================================================
+
+1. 3p21.31 CORRELATION-ADJUSTED TWAS + ACAT + EXPLORATORY PIP (FATIGUE, rho=0.70)
+     symptom_twas   gene  n_tissues  TWAS_Z_corr_adj  TWAS_Z_naive  TWAS_Z_median   p_ACAT  log10_BF  marginal_PIP             pip_caveat  in_90pct_cs
+twas_MDD6_fatigue  LARS2          6         4.679798      9.927350       4.072619 0.000046  3.865239      0.999612 exploratory_no_gene_LD         True
+twas_MDD6_fatigue   GPX1          6        -1.512425     -3.208337      -1.487166 0.167268 -0.229882      0.000080 exploratory_no_gene_LD        False
+twas_MDD6_fatigue DALRD3          1         1.392225      1.392225       1.392225 0.163854 -0.302780      0.000068 exploratory_no_gene_LD        False
+twas_MDD6_fatigue  LIMD1          5         0.916876      1.787320       1.159847 0.148033 -0.531960      0.000040 exploratory_no_gene_LD        False
+twas_MDD6_fatigue  FYCO1          6        -0.738438     -1.566463      -0.714045 0.684743 -0.593633      0.000035 exploratory_no_gene_LD        False
+twas_MDD6_fatigue   RHOA          6         0.352082      0.746880       0.927055 0.331495 -0.681604      0.000028 exploratory_no_gene_LD        False
+
+2. 3p21.31 MULTI-SYMPTOM COJO POLARITY & ADAPTIVE SuSiE (FATIGUE / WT-GAIN / WT-LOSS)
+[MDD6_Fatigue] LD=1000G_EUR_STRICT(771/800) | Adaptive SuSiE Strict_CS=0, Sugg_CS=0, max_PIP=0.098 (rs965238)
+  Pairwise 1000G EUR LD (rs9825041 vs rs35335352): r=-0.1783, r^2=0.0318
+  rs9825041 (Oligo LIMD1): beta=-0.1495, p=4.877e-02 | p|LIMD1=1.000e+00 | p|LARS2=1.150e-01
+  rs35335352 (Excit LARS2): beta=+0.0858, p=1.882e-02 | p|LIMD1=4.213e-02 | p|LARS2=1.000e+00
+  Excitatory LARS2 vs. Fatigue(cond rs9825041): PP.H4=0.0371, PP.H3=0.8340
+[MDD3b_WtGain] LD=1000G_EUR_STRICT(784/802) | Adaptive SuSiE Strict_CS=0, Sugg_CS=0, max_PIP=0.024 (rs138175755)
+  rs9825041 (Oligo LIMD1): beta=+0.0457, p=3.580e-01 | p|LIMD1=1.000e+00 | p|LARS2=4.006e-01
+  rs35335352 (Excit LARS2): beta=-0.0120, p=6.114e-01 | p|LIMD1=7.259e-01 | p|LARS2=1.000e+00
+[MDD3a_WtLoss] LD=1000G_EUR_STRICT(776/802) | Adaptive SuSiE Strict_CS=0, Sugg_CS=0, max_PIP=0.166 (rs78586406)
+  rs9825041 (Oligo LIMD1): beta=+0.0016, p=9.741e-01 | p|LIMD1=1.000e+00 | p|LARS2=9.095e-01
+  rs35335352 (Excit LARS2): beta=+0.0099, p=6.607e-01 | p|LIMD1=6.504e-01 | p|LARS2=1.000e+00
+
+3. TOP UNFILTERED CELL-TYPE COLOCALIZATION + p12 SWEEP + HEIDI + CIS-IVW (Top 25 by PP.H4)
+          celltype     gene                 group                 trait  n_snps  al_flipped                 ld_source    PP_H3    PP_H4  PP_H4_p12_1e6  PP_H4_p12_5e5     b_SMR    p_SMR  p_HEIDI  pass_HEIDI  b_cis_IVW  p_cis_IVW
+  Oligodendrocytes    LIMD1   3p21.31_LD_Neighbor          MDD6_Fatigue    2806          38 1000G_EUR_STRICT(794/800) 0.076799 0.912093       0.509219       0.981089 -0.153879 0.060167 0.143430        True  -0.169126   0.000356
+Excitatory.neurons   MRPS27 082A_Mito_Translation          MDD6_Fatigue    1515          29 1000G_EUR_STRICT(781/800) 0.065673 0.446190       0.074560       0.801128 -0.341449 0.009528 0.373690        True  -0.286888   0.007619
+       OPCs...COPs SLC25A12 082A_Appetite_MitoGlu    MDD8_Concentration    1215          10 1000G_EUR_STRICT(798/800) 0.022256 0.360029       0.053261       0.737729  0.454628 0.022314 0.108997        True   0.454628   0.022314
+Excitatory.neurons   MRPS27 082A_Mito_Translation        MDD2_Anhedonia    1516          29 1000G_EUR_STRICT(782/800) 0.038733 0.302027       0.041477       0.683905 -0.253980 0.030893 0.681009        True  -0.238332   0.017822
+  Oligodendrocytes    LIMD1   3p21.31_LD_Neighbor    MDD8_Concentration    2806          38 1000G_EUR_STRICT(795/800) 0.173066 0.172921       0.020479       0.511091 -0.063098 0.433159 0.329419        True  -0.086657   0.075101
+Excitatory.neurons   MRPS27 082A_Mito_Translation        MDD1_Depressed    1516          29 1000G_EUR_STRICT(777/800) 0.063974 0.168763       0.019899       0.503755 -0.336055 0.032305 0.207442        True  -0.296804   0.027449
+         Microglia    LIMD1   3p21.31_LD_Neighbor        MDD7_Worthless    2806          38 1000G_EUR_STRICT(795/800) 0.096425 0.157340       0.018330       0.482827  0.062805 0.691314 0.943101        True   0.243996   0.006709
+        Astrocytes   MRPS27 082A_Mito_Translation          MDD3b_WtGain    1516          29 1000G_EUR_STRICT(784/800) 0.008565 0.148052       0.017081       0.464926 -0.233593 0.010005      NaN       False  -0.233593   0.010005
+  Oligodendrocytes    NAMPT      082A_NAD_Salvage          MDD3b_WtGain    2555          74 1000G_EUR_STRICT(795/800) 0.149527 0.142158       0.016301       0.453128  0.005336 0.959223 0.801624        True   0.005336   0.959223
+Excitatory.neurons   MRPS27 082A_Mito_Translation    MDD8_Concentration    1515          29 1000G_EUR_STRICT(781/800) 0.043472 0.125486       0.014146       0.417745 -0.207898 0.092123 0.694503        True  -0.193316   0.078601
+Excitatory.neurons    LARS2        3p21.31_Target MDD5b_PsychomotorSlow    2646          67 1000G_EUR_STRICT(797/800) 0.051142 0.113838       0.012683       0.391102 -0.118772 0.033221 0.437365        True  -0.118772   0.033221
+Excitatory.neurons SLC25A12 082A_Appetite_MitoGlu        MDD1_Depressed    1215          10 1000G_EUR_STRICT(796/800) 0.069684 0.109964       0.012204       0.381857  0.257817 0.070714 0.531590        True   0.179350   0.150447
+        Astrocytes    LARS2        3p21.31_Target          MDD6_Fatigue    2643          29 1000G_EUR_STRICT(794/800) 0.197180 0.088171       0.009577       0.325910 -0.236723 0.278027 0.079397        True  -0.259761   0.043531
+        Astrocytes    SIRT3     082A_Sirtuin_Mito        MDD7_Worthless    1751         148 1000G_EUR_STRICT(794/800) 0.068266 0.087599       0.009510       0.324346 -0.278531 0.021183 0.214714        True  -0.174406   0.076558
+       OPCs...COPs    LIMD1   3p21.31_LD_Neighbor          MDD6_Fatigue    2806          38 1000G_EUR_STRICT(794/800) 0.392452 0.078590       0.008457       0.298965  0.124961 0.227792 0.157179        True   0.001162   0.982896
+        Astrocytes     NT5E   082A_NAD_Purinergic          MDD6_Fatigue    2414          36 1000G_EUR_STRICT(796/800) 0.114546 0.070039       0.007475       0.273556 -0.220391 0.164532 0.730039        True  -0.121795   0.361990
+  Oligodendrocytes    COX5A           082A_OXPHOS       MDD4b_SleepMore    1417          28 1000G_EUR_STRICT(797/800) 0.036527 0.068777       0.007332       0.269691 -0.334112 0.226758      NaN       False        NaN        NaN
+Excitatory.neurons    LARS2        3p21.31_Target          MDD6_Fatigue    2643          29 1000G_EUR_STRICT(796/800) 0.820346 0.067289       0.007163       0.265093 -0.210970 0.027288 0.007193       False  -0.210970   0.027288
+  Oligodendrocytes    GSK3B     CGR_097AvC_Bridge            MDD9_Death    2713          52 1000G_EUR_STRICT(794/800) 0.032930 0.066418       0.007064       0.262383  0.321116 0.044346 0.773244        True   0.087175   0.348925
+        Astrocytes     NT5E   082A_NAD_Purinergic MDD5a_PsychomotorFast    2414         121 1000G_EUR_STRICT(793/800) 0.065321 0.065806       0.006995       0.260469 -0.131387 0.183380 0.719276        True  -0.046972   0.570085
+        Astrocytes   MRPL15 082A_Mito_Translation        MDD1_Depressed    1459           7 1000G_EUR_STRICT(794/800) 0.022114 0.064672       0.006867       0.256902 -0.498915 0.066871      NaN       False  -0.498915   0.066871
+         Microglia    PSEN1       082A_Plasticity        MDD1_Depressed    2388          63 1000G_EUR_STRICT(797/800) 0.050336 0.063419       0.006726       0.252933  0.303587 0.132215      NaN       False   0.367571   0.013593
+       OPCs...COPs    LIMD1   3p21.31_LD_Neighbor        MDD1_Depressed    2807          39 1000G_EUR_STRICT(795/800) 0.072102 0.055744       0.005869       0.227902 -0.258010 0.059247 0.287499        True  -0.044172   0.509374
+Inhibitory.neurons    LARS2        3p21.31_Target          MDD6_Fatigue    2643          29 1000G_EUR_STRICT(793/800) 0.371298 0.051234       0.005371       0.212600 -0.278651 0.039038 0.124217        True  -0.138534   0.159505
+Excitatory.neurons    PSEN1       082A_Plasticity        MDD1_Depressed    2388          63 1000G_EUR_STRICT(798/800) 0.052034 0.049538       0.005185       0.206728  0.588264 0.132835 0.508868        True   0.015010   0.948020
+
+4. CONVERGENT CAUSAL CELL-TYPE PAIRS (HEIDI + Steiger Verified; Tiered SMR / IVW / Coloc)
+            causal_tier           celltype     gene                 group                 trait  lead_rsid    PP_H4     b_SMR   se_SMR    p_SMR  fdr_SMR_strat  n_heidi_snps  p_HEIDI heidi_status  n_cis_mr_iv  b_cis_IVW  p_cis_IVW
+        Tier1_Coloc_IVW   Oligodendrocytes    LIMD1   3p21.31_LD_Neighbor          MDD6_Fatigue  rs9825041 0.912093 -0.153879 0.081869 0.060167       0.607588            12 0.143430       strict            6  -0.169126   0.000356
+    Tier1_SMR_HEIDI_IVW Excitatory.neurons   MRPS27 082A_Mito_Translation          MDD6_Fatigue     rs6831 0.446190 -0.341449 0.131706 0.009528       0.133392            16 0.373690       strict            2  -0.286888   0.007619
+    Tier1_SMR_HEIDI_IVW        OPCs...COPs SLC25A12 082A_Appetite_MitoGlu    MDD8_Concentration rs58565148 0.360029  0.454628 0.198964 0.022314       0.178512             8 0.108997  relaxed_p05            1   0.454628   0.022314
+    Tier1_SMR_HEIDI_IVW Excitatory.neurons   MRPS27 082A_Mito_Translation        MDD2_Anhedonia     rs6831 0.302027 -0.253980 0.117668 0.030893       0.432503            16 0.681009       strict            2  -0.238332   0.017822
+Tier2_Nominal_SMR_HEIDI Excitatory.neurons   MRPS27 082A_Mito_Translation        MDD1_Depressed     rs6831 0.168763 -0.336055 0.156990 0.032305       0.375855            16 0.207442       strict            2  -0.296804   0.027449
+Tier2_Nominal_SMR_HEIDI          Microglia    LIMD1   3p21.31_LD_Neighbor        MDD7_Worthless rs78256564 0.157340  0.062805 0.158169 0.691314       0.839453             7 0.943101       strict            3   0.243996   0.006709
+Tier2_Nominal_SMR_HEIDI Excitatory.neurons    LARS2        3p21.31_Target MDD5b_PsychomotorSlow rs35335352 0.113838 -0.118772 0.055777 0.033221       0.136616            15 0.437365       strict            1  -0.118772   0.033221
+Tier2_Nominal_SMR_HEIDI         Astrocytes    SIRT3     082A_Sirtuin_Mito        MDD7_Worthless  rs7948797 0.087599 -0.278531 0.120853 0.021183       0.083355             7 0.214714       strict            2  -0.174406   0.076558
+Tier2_Nominal_SMR_HEIDI   Oligodendrocytes    GSK3B     CGR_097AvC_Bridge            MDD9_Death rs61795599 0.066418  0.321116 0.159695 0.044346       0.798224             5 0.773244  relaxed_p05            3   0.087175   0.348925
+Tier2_Nominal_SMR_HEIDI Inhibitory.neurons    LARS2        3p21.31_Target          MDD6_Fatigue rs35335352 0.051234 -0.278651 0.135019 0.039038       0.117113             7 0.124217       strict            2  -0.138534   0.159505
+Tier2_Nominal_SMR_HEIDI        OPCs...COPs   PPP1CB     CGR_097AvC_Bridge       MDD4a_SleepProb rs13431389 0.035815 -0.320186 0.147564 0.030022       0.540393            20 0.223886  relaxed_p05            0        NaN        NaN
+Tier2_Nominal_SMR_HEIDI Inhibitory.neurons    LARS2        3p21.31_Target MDD5b_PsychomotorSlow rs35335352 0.033493 -0.156875 0.078451 0.045539       0.136616             7 0.309420       strict            2  -0.123589   0.032638
+
+4B. NEWLY EXTRACTED CGR / 097AvC BRIDGE LOCI — TOP CELL-TYPE SIGNALS (Top 15 by PP.H4)
+          celltype   gene                group                 trait  n_snps  al_flipped                 ld_source    PP_H3    PP_H4  PP_H4_p12_1e6  PP_H4_p12_5e5     b_SMR    p_SMR  p_HEIDI  pass_HEIDI  b_cis_IVW  p_cis_IVW
+  Oligodendrocytes  GSK3B    CGR_097AvC_Bridge            MDD9_Death    2713          52 1000G_EUR_STRICT(794/800) 0.032930 0.066418       0.007064       0.262383  0.321116 0.044346 0.773244        True   0.087175   0.348925
+Excitatory.neurons SLC1A2 CGR_Astro_Redox_105A          MDD6_Fatigue    3213          30 1000G_EUR_STRICT(797/800) 0.083756 0.047313       0.004942       0.198921  0.411116 0.084140 0.367686        True   0.411116   0.084140
+  Oligodendrocytes SLC1A2 CGR_Astro_Redox_105A          MDD6_Fatigue    3213          30 1000G_EUR_STRICT(796/800) 0.081348 0.039365       0.004081       0.170051 -0.293442 0.196570 0.418187        True  -0.103742   0.413600
+Inhibitory.neurons SLC1A2 CGR_Astro_Redox_105A          MDD6_Fatigue    3213          30 1000G_EUR_STRICT(795/800) 0.201420 0.038161       0.003952       0.165538  0.223398 0.079485 0.857790        True   0.243791   0.014925
+       OPCs...COPs PPP1CB    CGR_097AvC_Bridge       MDD4a_SleepProb    2462          99 1000G_EUR_STRICT(799/800) 0.027827 0.035815       0.003701       0.156635 -0.320186 0.030022 0.223886        True        NaN        NaN
+        Astrocytes   DLG4       CGR_PSD_105AvC       MDD4b_SleepMore    2494          47 1000G_EUR_STRICT(798/800) 0.067108 0.034650       0.003577       0.152160  0.103154 0.399282 0.300329        True   0.132479   0.109737
+Excitatory.neurons HOMER1       CGR_PSD_105AvC       MDD4a_SleepProb    2206          16 1000G_EUR_STRICT(787/800) 0.066463 0.031007       0.003190       0.137928  0.147734 0.122772 0.796509        True   0.021119   0.717545
+       OPCs...COPs   DLG4       CGR_PSD_105AvC        MDD7_Worthless    2493          44        skipped_low_signal 0.090623 0.028016       0.002874       0.125965 -0.007147 0.955166      NaN       False   0.135764   0.000166
+Inhibitory.neurons SLC1A2 CGR_Astro_Redox_105A MDD5a_PsychomotorFast    3218          64 1000G_EUR_STRICT(795/800) 0.042297 0.026642       0.002730       0.120380 -0.119186 0.117626 0.688286        True  -0.107617   0.078148
+Inhibitory.neurons SLC1A2 CGR_Astro_Redox_105A        MDD7_Worthless    3213          30 1000G_EUR_STRICT(793/800) 0.165784 0.024371       0.002492       0.111032 -0.134763 0.184406 0.441038        True  -0.164695   0.050885
+         Microglia PPP1CB    CGR_097AvC_Bridge          MDD6_Fatigue    2459          99        skipped_low_signal 0.039057 0.024238       0.002478       0.110480 -0.249179 0.166797      NaN       False  -0.074746   0.177342
+Inhibitory.neurons SLC1A2 CGR_Astro_Redox_105A    MDD8_Concentration    3213          30 1000G_EUR_STRICT(793/800) 0.075624 0.024088       0.002462       0.109856  0.150353 0.220650 0.664353        True   0.089491   0.380090
+Inhibitory.neurons SLC1A2 CGR_Astro_Redox_105A       MDD4b_SleepMore    3218           6 1000G_EUR_STRICT(795/800) 0.073908 0.022311       0.002277       0.102416  0.051034 0.482118 0.188740        True   0.088517   0.153261
+  Oligodendrocytes PPP1CB    CGR_097AvC_Bridge MDD5b_PsychomotorSlow    2462          61        skipped_low_signal 0.031804 0.020867       0.002127       0.096297  0.292567 0.044482      NaN       False        NaN        NaN
+         Microglia SLC1A2 CGR_Astro_Redox_105A          MDD6_Fatigue    3213          30        skipped_low_signal 0.077290 0.020399       0.002078       0.094298  0.017311 0.900565      NaN       False        NaN        NaN
+
+5. EMPIRICAL CROSS-CELL-TYPE CORRELATION MATRIX (USED IN GLS META-SMR)
+celltype            Astrocytes  Excitatory.neurons  Inhibitory.neurons  Microglia  OPCs...COPs  Oligodendrocytes
+celltype                                                                                                        
+Astrocytes               1.000               0.129               0.202     -0.011        0.092             0.048
+Excitatory.neurons       0.129               1.000               0.178      0.090        0.218             0.037
+Inhibitory.neurons       0.202               0.178               1.000      0.026        0.145             0.005
+Microglia               -0.011               0.090               0.026      1.000        0.212             0.057
+OPCs...COPs              0.092               0.218               0.145      0.212        1.000            -0.023
+Oligodendrocytes         0.048               0.037               0.005      0.057       -0.023             1.000
+
+6. EMPIRICAL GLS META-SMR ACROSS CELL TYPES (Top 20 by p_meta_SMR)
+    gene                 group                 trait  n_celltypes  b_meta_SMR  se_meta_SMR  p_meta_SMR    Q_het    p_het  celltype_specific       top_celltype  max_PP_H4  fdr_meta_SMR
+   LARS2        3p21.31_Target MDD5b_PsychomotorSlow            6   -0.114457     0.040883    0.005116 1.891652 0.863925              False Excitatory.neurons   0.113838      0.999587
+   LARS2        3p21.31_Target          MDD6_Fatigue            6   -0.174100     0.070514    0.013548 4.341981 0.501300              False Excitatory.neurons   0.088171      0.999587
+  MRPS27 082A_Mito_Translation          MDD3b_WtGain            6   -0.110734     0.047443    0.019595 8.563261 0.127804              False         Astrocytes   0.148052      0.999587
+   LIMD1   3p21.31_LD_Neighbor            MDD9_Death            4    0.078513     0.034695    0.023640 1.368528 0.712928              False   Oligodendrocytes   0.022915      0.999587
+   SIRT3     082A_Sirtuin_Mito        MDD7_Worthless            5   -0.157529     0.074137    0.033602 7.139148 0.128715              False         Astrocytes   0.087599      0.999587
+  MRPS27 082A_Mito_Translation            MDD9_Death            6   -0.087193     0.042345    0.039484 3.093412 0.685587              False         Astrocytes   0.017944      0.999587
+   SIRT3     082A_Sirtuin_Mito       MDD4b_SleepMore            5   -0.100869     0.051372    0.049585 3.838304 0.428331              False         Astrocytes   0.029655      0.999587
+   FYCO1   3p21.31_LD_Neighbor MDD5b_PsychomotorSlow            4    0.091793     0.046787    0.049771 1.233242 0.745043              False        OPCs...COPs   0.036959      0.999587
+    NT5E   082A_NAD_Purinergic    MDD8_Concentration            2   -0.251468     0.129798    0.052698 0.180473 0.670967              False        OPCs...COPs   0.035168      0.999587
+   PSEN1       082A_Plasticity          MDD6_Fatigue            6    0.225160     0.124292    0.070057 4.341952 0.501304              False          Microglia   0.033360      0.999587
+    RHOA   3p21.31_LD_Neighbor        MDD7_Worthless            6    0.212061     0.117221    0.070439 7.817265 0.166598              False   Oligodendrocytes   0.018938      0.999587
+    NT5E   082A_NAD_Purinergic          MDD6_Fatigue            2   -0.227834     0.127727    0.074463 0.006278 0.936845              False         Astrocytes   0.070039      0.999587
+SLC25A12 082A_Appetite_MitoGlu        MDD1_Depressed            6    0.188156     0.106009    0.075914 4.376945 0.496515              False Excitatory.neurons   0.109964      0.999587
+   SARM1      082A_NADase_Axon MDD5a_PsychomotorFast            6   -0.156672     0.088697    0.077332 4.720278 0.450962              False Inhibitory.neurons   0.006727      0.999587
+   FYCO1   3p21.31_LD_Neighbor          MDD3b_WtGain            4   -0.084637     0.049605    0.087965 0.795144 0.850628              False          Microglia   0.010862      0.999587
+   SIRT3     082A_Sirtuin_Mito       MDD4a_SleepProb            5   -0.087142     0.052014    0.093864 1.609234 0.807132              False         Astrocytes   0.022019      0.999587
+   SARM1      082A_NADase_Axon            MDD9_Death            6   -0.147344     0.089346    0.099117 5.996996 0.306511              False        OPCs...COPs   0.000734      0.999587
+   LIMD1   3p21.31_LD_Neighbor MDD5b_PsychomotorSlow            4    0.055172     0.033614    0.100723 2.981976 0.394412              False          Microglia   0.025174      0.999587
+   LARS2        3p21.31_Target    MDD8_Concentration            6    0.110030     0.068176    0.106546 3.609500 0.606887              False          Microglia   0.025237      0.999587
+SLC25A12 082A_Appetite_MitoGlu          MDD3b_WtGain            6   -0.081147     0.053528    0.129524 2.704970 0.745358              False        OPCs...COPs   0.020375      0.999587
+
+7. EXACT SUBSET-ENUMERATED MULTI-TRAIT PLEIOTROPY (HyPrColoc-Style Power Set)
+                                                             traits  n_snps  pc_prior  PP_all_shared  PP_best_subset             best_subset_traits  PP_any_partial  PP_distinct  top_rsid   gene
+MDD6_Fatigue + MDD2_Anhedonia + MDD1_Depressed + MDD8_Concentration    3385      0.02       0.000016        0.003336  MDD6_Fatigue + MDD2_Anhedonia        0.012325     0.149452 rs7714219 MRPS27
+                      MDD3b_WtGain + MDD4b_SleepMore + MDD3a_WtLoss    4228      0.02       0.008719        0.157828 MDD3b_WtGain + MDD4b_SleepMore        0.173113     0.557969  rs257377  NAMPT
+MDD6_Fatigue + MDD2_Anhedonia + MDD1_Depressed + MDD8_Concentration    3385      0.05       0.000240        0.008170  MDD6_Fatigue + MDD2_Anhedonia        0.032106     0.146425 rs7714219 MRPS27
+                      MDD3b_WtGain + MDD4b_SleepMore + MDD3a_WtLoss    4228      0.05       0.041743        0.302249 MDD3b_WtGain + MDD4b_SleepMore        0.331522     0.427417  rs257377  NAMPT
+
+8. TOP CROSS-SYMPTOM COLOCALIZATION (DEDUPLICATED 3p21.31 BLOCK + CGR BRIDGE LOCI)
+ n_snps    PP_H3    PP_H4  PP_H4_p12_1e6  PP_H4_p12_5e5          gene                  group               trait_1               trait_2
+   4228 0.274905 0.545899       0.107315       0.857362         NAMPT       082A_NAD_Salvage          MDD3b_WtGain       MDD4b_SleepMore
+   2708 0.073496 0.439877       0.072814       0.797021         COX5A            082A_OXPHOS       MDD4b_SleepMore        MDD7_Worthless
+   4240 0.203436 0.197426       0.024008       0.551560 3p21.31_block         3p21.31_Target          MDD6_Fatigue    MDD8_Concentration
+   4152 0.143258 0.196044       0.023804       0.549397         NAMPT       082A_NAD_Salvage          MDD3a_WtLoss          MDD3b_WtGain
+   3435 0.029349 0.131851       0.014960       0.431619        MRPS27  082A_Mito_Translation          MDD3a_WtLoss          MDD3b_WtGain
+   4215 0.080997 0.121413       0.013631       0.408620         SIRT2 082A_Sirtuin_CytoOligo        MDD1_Depressed        MDD2_Anhedonia
+   3995 0.073465 0.099226       0.010896       0.355164          DLG4         CGR_PSD_105AvC       MDD4a_SleepProb        MDD7_Worthless
+   2276 0.054802 0.097915       0.010738       0.351792         SARM1       082A_NADase_Axon MDD5a_PsychomotorFast            MDD9_Death
+   4136 0.100865 0.094759       0.010359       0.343569         NAMPT       082A_NAD_Salvage          MDD3a_WtLoss       MDD4b_SleepMore
+   4404 0.080990 0.094275       0.010302       0.342294        MRPL34  082A_Mito_Translation        MDD2_Anhedonia        MDD7_Worthless
+   4190 0.236532 0.081423       0.008786       0.307095         SIRT2 082A_Sirtuin_CytoOligo          MDD3a_WtLoss          MDD3b_WtGain
+   3913 0.059914 0.078632       0.008462       0.299088        PPP1CB      CGR_097AvC_Bridge       MDD4b_SleepMore    MDD8_Concentration
+   2814 0.102502 0.077080       0.008283       0.294578         COX5A            082A_OXPHOS          MDD3b_WtGain       MDD4b_SleepMore
+   4729 0.214187 0.054805       0.005765       0.224753         PSEN1        082A_Plasticity          MDD3b_WtGain    MDD8_Concentration
+   4226 0.054432 0.046808       0.004887       0.197130         NAMPT       082A_NAD_Salvage        MDD2_Anhedonia       MDD4a_SleepProb
+   4414 0.081630 0.046387       0.004841       0.195636        MRPL34  082A_Mito_Translation        MDD7_Worthless    MDD8_Concentration
+   4576 0.144681 0.044253       0.004609       0.187988          NT5E    082A_NAD_Purinergic          MDD3b_WtGain    MDD8_Concentration
+   2815 0.025994 0.043889       0.004569       0.186675         COX5A            082A_OXPHOS        MDD2_Anhedonia MDD5a_PsychomotorFast
+   5837 0.106675 0.043741       0.004553       0.186136         GRIN1        082A_Plasticity        MDD2_Anhedonia       MDD4b_SleepMore
+   4154 0.057245 0.043530       0.004530       0.185373          DLG4         CGR_PSD_105AvC       MDD4b_SleepMore MDD5a_PsychomotorFast
+   5328 0.145611 0.043154       0.004490       0.184008         GRIN1        082A_Plasticity       MDD4a_SleepProb          MDD6_Fatigue
+   4873 0.083841 0.041967       0.004361       0.179675         GSK3B      CGR_097AvC_Bridge       MDD4a_SleepProb          MDD6_Fatigue
+   6459 0.097326 0.041620       0.004324       0.178400        AGPAT3      CGR_097AvC_Bridge        MDD7_Worthless    MDD8_Concentration
+   4342 0.107568 0.041264       0.004286       0.177090      SLC25A12  082A_Appetite_MitoGlu MDD5a_PsychomotorFast          MDD6_Fatigue
+   3432 0.039652 0.039626       0.004109       0.171024        MRPS27  082A_Mito_Translation          MDD3a_WtLoss       MDD4a_SleepProb
